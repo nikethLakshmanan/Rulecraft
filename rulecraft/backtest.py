@@ -132,8 +132,8 @@ def _fmt(v: Decimal | None, money: bool = True, pct: bool = False) -> str:
     return f"-${-v:,.2f}" if v < 0 else f"${v:,.2f}"
 
 
-def comparison_table(c: Comparison) -> str:
-    """Markdown table comparing rule vs baseline."""
+def comparison_rows(c: Comparison) -> list[tuple[str, str, str, str]]:
+    """(metric, rule, baseline, difference) rows comparing rule vs baseline."""
     r, b = c.rule, c.baseline
     rows = [
         ("Total invested", _fmt(r.total_invested), _fmt(b.total_invested), _fmt(r.total_invested - b.total_invested)),
@@ -150,14 +150,20 @@ def comparison_table(c: Comparison) -> str:
         ("Per-buy cap hits", str(r.per_buy_cap_hits), "0", ""),
         ("Monthly cap hits", str(r.month_cap_hits), "0", ""),
     ]
+    return rows
+
+
+def comparison_table(c: Comparison) -> str:
+    """Markdown table comparing rule vs baseline."""
+    r, rows = c.rule, comparison_rows(c)
     out = [f"Backtest {r.start} to {r.end} (final price {_fmt(r.final_price)})", "",
            "| Metric | Your rule | Plain recurring buy | Difference |", "|---|---:|---:|---:|"]
     out += [f"| {a} | {x} | {y} | {z} |" for a, x, y, z in rows]
     return "\n".join(out)
 
 
-def plot(c: Comparison, prices: PriceSeries, path: str) -> str:
-    """Price line with buy markers sized by amount. Returns the path written."""
+def figure(c: Comparison, prices: PriceSeries):
+    """Matplotlib figure: price line with buy markers sized by amount."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -181,6 +187,14 @@ def plot(c: Comparison, prices: PriceSeries, path: str) -> str:
     ax.yaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("${x:,.0f}"))
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
+    return fig
+
+
+def plot(c: Comparison, prices: PriceSeries, path: str) -> str:
+    """Write the chart to a PNG. Returns the path written."""
+    import matplotlib.pyplot as plt
+
+    fig = figure(c, prices)
     fig.savefig(path)
     plt.close(fig)
     return path

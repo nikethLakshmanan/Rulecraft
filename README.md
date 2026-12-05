@@ -47,6 +47,19 @@ What these numbers do and don't show:
   because rejection is decided by code from what the model extracts. The worst failure mode observed was an
   unnecessary refusal, never an unsafe accept.
 
+## Web UI
+
+```bash
+uv pip install -e ".[ui]" && streamlit run app.py     # opens http://localhost:8501
+```
+
+Type a strategy (or click an example), see the outcome and the LLM's raw draft, confirm, and get the backtest chart,
+comparison table and today's alert. The API key comes from `ANTHROPIC_API_KEY`; if it isn't set, the sidebar asks for
+one. To host it publicly (e.g. Streamlit Community Cloud) with your own key, also set `APP_PASSWORD` so visitors can't
+spend your credit.
+
+<img src="docs/ui.png" alt="Rulecraft web UI: accepted rule, backtest metrics, chart and comparison table" width="700">
+
 ## Why
 
 Recurring-buy products ("buy $50 of BTC every Monday") are rigid: if you want "buy more when it's cheap" or "cap my
@@ -262,6 +275,7 @@ rulecraft/
   data.py        CoinGecko fetch + CSV cache
   pipeline.py    compiler -> guardrails
   cli.py         Typer CLI
+app.py           Streamlit web UI
 evals/           cases.jsonl, run_evals.py, results.md
 tests/           unit tests (schema, guardrails, summary, backtester, alerts, compiler with a fake client)
 data/            committed daily price CSVs (BTC, ETH, SOL)
