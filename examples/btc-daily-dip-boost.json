@@ -1,0 +1,1 @@
+{"asset":"BTC","schedule":{"frequency":"daily","day_of_week":null,"days_of_month":null},"base_amount_usd":"10","modifiers":[{"condition":{"metric":"pct_change","lookback_days":7,"operator":"<=","threshold_pct":"-10"},"action":"set_amount","value":"20"}],"limits":{"max_per_buy_usd":"20","max_per_month_usd":null}}

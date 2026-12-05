@@ -1,0 +1,1 @@
+{"asset":"SOL","schedule":{"frequency":"monthly","day_of_week":null,"days_of_month":[1,15]},"base_amount_usd":"100","modifiers":[{"condition":{"metric":"pct_change","lookback_days":30,"operator":">=","threshold_pct":"20"},"action":"skip","value":null}],"limits":{"max_per_buy_usd":"100","max_per_month_usd":null}}

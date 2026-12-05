@@ -1,0 +1,1 @@
+{"asset":"ETH","schedule":{"frequency":"weekly","day_of_week":0,"days_of_month":null},"base_amount_usd":"50","modifiers":[{"condition":{"metric":"pct_change","lookback_days":7,"operator":"<=","threshold_pct":"-8"},"action":"multiply","value":"2"}],"limits":{"max_per_buy_usd":"100","max_per_month_usd":"300"}}
