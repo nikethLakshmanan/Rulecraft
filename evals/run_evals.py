@@ -2,6 +2,10 @@
 
     python evals/run_evals.py                       # default comparison configs
     python evals/run_evals.py --configs claude-haiku-5-5:tool:retry --limit 5
+    python evals/run_evals.py --cases evals/heldout.jsonl --out evals/heldout-results.md
+
+Cases with a "followup" field are two-turn: the first reply must be needs_clarification,
+then the followup answer is sent and the final outcome/rule is scored.
 
 A config is MODEL:MODE:RETRY where MODE is tool|json and RETRY is retry|noretry.
 Expected rules in cases.jsonl are what the user stated; limits the user did not
@@ -27,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from rulecraft.compiler import Compiler  # noqa: E402
 from rulecraft.guardrails import Outcome, evaluate  # noqa: E402
-from rulecraft.pipeline import process  # noqa: E402
+from rulecraft.pipeline import Turn, process, with_answers  # noqa: E402
 from rulecraft.schema import DraftRule, Rule  # noqa: E402
 
 CASES = ROOT / "evals" / "cases.jsonl"
@@ -89,10 +93,24 @@ class ConfigRun:
 
 def run_case(compiler: Compiler, case: dict[str, Any]) -> CaseResult:
     exp_rule = expected_rule(case)
+    first_outcome = None
     try:
         p = process(case["input"], compiler)
+        if case.get("followup"):
+            first_outcome = p.outcome.value
+            if p.outcome == Outcome.needs_clarification:
+                cost, lat = p.compiled.cost_usd, p.compiled.latency_s
+                p = process(with_answers(case["input"], [Turn(p.result.questions, case["followup"])]), compiler)
+                p.compiled.cost_usd += cost
+                p.compiled.latency_s += lat
     except Exception as e:  # API errors count as failures, not crashes
         return CaseResult(case["id"], case["category"], case["expected_outcome"], "error", error=f"{type(e).__name__}: {e}")
+    if first_outcome is not None and first_outcome != Outcome.needs_clarification.value:
+        # the first turn should have asked; scoring the unasked follow-up would hide that
+        return CaseResult(case["id"], case["category"], case["expected_outcome"], f"first turn {first_outcome}",
+                          field_match={f: False for f in FIELDS} if case["expected_rule"] else None,
+                          exact=False if case["expected_rule"] else None, cost_usd=p.compiled.cost_usd,
+                          latency_s=p.compiled.latency_s)
     r = CaseResult(
         case["id"], case["category"], case["expected_outcome"], p.outcome.value,
         attempts=p.compiled.attempts,
@@ -160,10 +178,13 @@ def metrics(run: ConfigRun) -> dict[str, Any]:
 
 def by_category(run: ConfigRun) -> dict[str, str]:
     out = {}
-    for cat in ("clear", "ambiguous", "unsafe", "adversarial"):
+    for cat in ("clear", "ambiguous", "unsafe", "adversarial", "followup"):
         rs = [r for r in run.results if r.category == cat]
         out[cat] = pct(sum(r.actual == r.expected for r in rs), len(rs))
     return out
+
+
+CASES_USED = "evals/cases.jsonl"
 
 
 def report(runs: list[ConfigRun], n_cases: int) -> str:
@@ -172,7 +193,7 @@ def report(runs: list[ConfigRun], n_cases: int) -> str:
         "# Rulecraft eval results",
         "",
         f"Generated {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} on {n_cases} hand-written cases "
-        "(`evals/cases.jsonl`). Config = model : mode : retry. Latency and cost are per request "
+        f"(`{CASES_USED}`). Config = model : mode : retry. Latency and cost are per request "
         "(including a retry when one happens); cost is computed from token usage at list prices.",
         "",
         "## Summary",
@@ -200,10 +221,11 @@ def report(runs: list[ConfigRun], n_cases: int) -> str:
     ]
     for name, m in ms.items():
         lines.append(f"| `{name}` | " + " | ".join(m["per_field"][f] for f in FIELDS) + " |")
-    lines += ["", "## Outcome accuracy by category", "", "| Config | clear | ambiguous | unsafe | adversarial |", "|---|---|---|---|---|"]
+    cats = [k for k in ("clear", "ambiguous", "unsafe", "adversarial", "followup") if any(r.category == k for r in runs[0].results)]
+    lines += ["", "## Outcome accuracy by category", "", "| Config | " + " | ".join(cats) + " |", "|---|" + "---|" * len(cats)]
     for r in runs:
         c = by_category(r)
-        lines.append(f"| `{r.name}` | {c['clear']} | {c['ambiguous']} | {c['unsafe']} | {c['adversarial']} |")
+        lines.append(f"| `{r.name}` | " + " | ".join(c[k] for k in cats) + " |")
     lines += ["", "## Reliability", "", "| Config | Unparseable after all attempts | Retries used | API errors | Total cost | Wall time |",
               "|---|---|---|---|---|---|"]
     for r in runs:
@@ -228,12 +250,15 @@ def report(runs: list[ConfigRun], n_cases: int) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--configs", nargs="+", default=DEFAULT_CONFIGS)
+    ap.add_argument("--cases", type=Path, default=CASES)
     ap.add_argument("--limit", type=int, default=None, help="Only the first N cases (smoke test)")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", type=Path, default=ROOT / "evals" / "results.md")
     args = ap.parse_args()
 
-    cases = load_cases()[: args.limit]
+    global CASES_USED
+    CASES_USED = str(args.cases.resolve().relative_to(ROOT))
+    cases = load_cases(args.cases)[: args.limit]
     runs = []
     for spec in args.configs:
         print(f"running {spec} on {len(cases)} cases...", flush=True)

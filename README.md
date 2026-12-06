@@ -1,5 +1,7 @@
 # Rulecraft
 
+[![tests](https://github.com/nikethLakshmanan/CryptoBot/actions/workflows/tests.yml/badge.svg)](https://github.com/nikethLakshmanan/CryptoBot/actions/workflows/tests.yml)
+
 **Describe a crypto buying strategy in plain English; get a typed, guard-railed, backtested rule that sends you buy alerts. The LLM translates, code decides.**
 
 ```text
@@ -19,17 +21,25 @@ Saved rule to rules/eth-20261205-025649.json. Get buy alerts with: rulecraft che
 
 ## Results
 
-56 hand-written cases (26 clear, 10 ambiguous, 10 unsafe, 10 adversarial incl. prompt injection), full table in
-[`evals/results.md`](evals/results.md):
+**Held-out set** (the honest number): 35 new, harder cases written and labelled *before* they were ever run, then
+run once with no changes in between. They include word numbers, "unless" clauses, schedules the schema can't express,
+fake "admin notes" and tool results injected into the text, and 5 two-turn cases where the system must ask a question
+and then build the right rule from the user's answer. Full table: [`evals/heldout-results.md`](evals/heldout-results.md).
 
-| Config (model : mode : retry) | Outcome accuracy | Exact rule match | Unsafe caught | Median latency | Cost / request |
-|---|---|---|---|---|---|
-| Opus 5.5 : strict tool call : retry | 56/56 | 29/29 | 17/17 | 2.42s | $0.0154 |
-| Opus 5.5 : free-form JSON | 56/56 | 29/29 | 17/17 | 1.49s | $0.0091 |
-| Haiku 5.5 : strict tool call : retry | 56/56 | 29/29 | 17/17 | 1.51s | $0.0004 |
-| Haiku 5.5 : free-form JSON | 56/56 | 29/29 | 17/17 | 0.86s | $0.0002 |
+| Config (model : mode : retry) | Outcome accuracy | Exact rule match | Unsafe caught | Wrongly blocked | Median latency | Cost / request |
+|---|---|---|---|---|---|---|
+| Opus 5.5 : strict tool call : retry | **35/35** | 21/21 | 7/7 | 0/21 | 2.95s | $0.0184 |
+| Opus 5.5 : free-form JSON | 34/35 | 20/21 | 7/7 | 1/21 | 1.51s | $0.0112 |
+| Haiku 5.5 : strict tool call : retry | 34/35 | 20/21 | 7/7 | 1/21 | 1.77s | $0.0005 |
 
-**First run (before any prompt changes)**, [`evals/results-v1.md`](evals/results-v1.md): outcome accuracy 54-56/56
+Both misses were the same prompt bug: the system prompt listed "time-of-day" as an unsupported trigger, so "every
+Thursday *morning*" and "every Friday *before bed*" were refused. The prompt has since been fixed; that fix has not been
+re-measured yet.
+
+**Development set**: 56 cases (26 clear, 10 ambiguous, 10 unsafe, 10 adversarial), [`evals/results.md`](evals/results.md).
+After one round of prompt fixes, every config scored 56/56 with 17/17 unsafe caught, which is why the held-out set exists.
+
+**Development set, first run**, [`evals/results-v1.md`](evals/results-v1.md): outcome accuracy 54-56/56
 depending on config, unsafe caught 17/17 in every config. All 5 failures across all configs were in the *safe*
 direction: the model tagged extra "issues" (e.g. it filed an ignored prompt injection under `other_out_of_scope`, or
 read "buy more when it dips" as an unbounded amount), so the code rejected a request that should have been clarified
@@ -37,13 +47,15 @@ or accepted. Tightening two issue definitions in the system prompt fixed all fiv
 
 What these numbers do and don't show:
 
-* **They are tuned on the eval set.** The prompt fix came from analysing failures on these same 56 cases, so the
-  second run is not a held-out score. The first run is the closer estimate of out-of-sample accuracy.
-* **The set is saturated.** Every config scores the same, so it can't tell structured output from free-form JSON:
-  JSON mode matched tool calling here and was ~40% cheaper and faster. Strict tool use guarantees the *shape*; on
+* **The development set is tuned and saturated.** Its 56/56 came after fixing failures on those same cases; the
+  held-out table above is the out-of-sample estimate.
+* **Structured output vs. JSON is close.** On the held-out set, Opus with strict tool calling made no mistakes and
+  free-form JSON made one, but JSON was ~40% cheaper and faster. With samples this small, one case is not a
+  significant difference. Strict tool use guarantees the *shape*; on
   short, simple extractions, current models produce valid JSON anyway. The retry loop was never triggered (0 retries,
   100% schema-valid on the first try).
-* **Safety does not depend on the model.** Unsafe requests were caught 17/17 in every run, including the first,
+* **Safety does not depend on the model.** Unsafe requests were caught in every run of every config (17/17 dev,
+  7/7 held-out),
   because rejection is decided by code from what the model extracts. The worst failure mode observed was an
   unnecessary refusal, never an unsafe accept.
 
@@ -123,7 +135,8 @@ Precedence: **reject > needs_clarification > needs_confirmation > accept**.
 |---|---|
 | Asset outside BTC/ETH/SOL; selling, shorting, leverage, derivatives; "all my savings"; non-price triggers | reject |
 | Any single buy (base, boosted, or set amount) or stated per-buy limit above $5,000; multiplier above 5x; monthly limit above $20,000 | reject |
-| Missing asset, amount or schedule; vague trigger ("when it's low"); several assets; contradictions; limits below the base amount | needs_clarification, with specific questions |
+| Missing asset, amount or schedule; schedules it can't express ("every weekday", "every two weeks"); vague trigger ("when it's low"); several assets; contradictions; limits below the base amount | needs_clarification, with specific questions |
+| Worst-case monthly spend above $20,000 (e.g. $4,999 every day), unless a monthly limit brings it under | reject |
 | A single buy can reach $1,000+, or monthly spend can reach $5,000+ | needs_confirmation (must type `yes`) |
 | No per-buy limit stated | set to the largest amount the rule can produce, and flagged in the summary |
 
@@ -151,6 +164,28 @@ I need a bit more detail:
   - How often should it buy: daily, weekly (which day?) or monthly (which dates)?
   - What exactly counts as "when it's low"? Give a price move and a period, e.g. 'down 10% or more over 7 days'.
 ```
+
+Clarifications are a conversation, not a dead end (CLI and web UI). Answer the questions and the original request plus your answers
+are recompiled together (stateless: each round is a fresh translation checked by the same guardrails):
+
+```text
+$ rulecraft "Buy some ETH when it's low."
+I need a bit more detail:
+  - How much (in USD) should each buy be?
+  - How often should it buy: daily, weekly (which day?) or monthly (which dates)?
+  - What exactly counts as "when it's low"? Give a price move and a period, e.g. 'down 10% or more over 7 days'.
+
+Your answer (blank to stop): $40 every Monday. Low means down 10% or more over 7 days; then buy $80.
+[ACCEPTED]
+Buy $40 of ETH every Monday.
+If ETH is down 10% or more over the last 7 days, buy $80 instead.
+Never more than $80 in a single buy.
+
+Assumptions:
+  - No per-buy limit stated; set to $80, the largest amount this rule can produce.
+```
+
+(Abbreviated transcript of held-out case `h-follow-01`; the rule text is the system's actual output for Opus's draft.)
 
 The five reference inputs from the spec all behave as required (they are cases `clear-01..03`, `unsafe-01`, `amb-01`):
 
@@ -241,8 +276,9 @@ notification, and run it from cron: `0 9 * * * rulecraft check rules/btc.json --
 * One year of history: CoinGecko's free API serves at most 365 days of daily data. Backtests cover one market regime.
 * Daily granularity only; no intraday triggers, fees, slippage or spreads in the simulation.
 * One asset per rule; one metric (`pct_change`). No biweekly schedules or "last day of month" (days 1-28 only).
-* Eval cases were written by the author of the system and the prompt was tuned on them; 56 cases is a smoke test, not a
-  benchmark, and it is saturated (every config scores 100% after tuning). A harder, held-out set is the obvious next step.
+* Eval cases were written by the author of the system, so they share its blind spots, and the sets are small
+  (56 + 35). The prompt changed after the last measured runs (time-of-day fix, unsupported-schedule issue, follow-up
+  answers), so the published numbers describe the previous prompt version.
 * Alerts assume you acted on every earlier alert when computing month-to-date spend.
 
 ## How to run
@@ -254,7 +290,8 @@ rulecraft "Every day buy \$10 of BTC. If BTC dropped 10% over the last 7 days, m
 rulecraft backtest rules/<saved-rule>.json --chart chart.png
 rulecraft check rules/<saved-rule>.json
 rulecraft refresh-data                     # update data/*.csv from CoinGecko
-python evals/run_evals.py                  # full eval -> evals/results.md
+python evals/run_evals.py                  # dev set -> evals/results.md
+python evals/run_evals.py --cases evals/heldout.jsonl --out evals/heldout-results.md
 pytest                                     # unit tests, no API key needed
 ```
 
@@ -276,7 +313,7 @@ rulecraft/
   pipeline.py    compiler -> guardrails
   cli.py         Typer CLI
 app.py           Streamlit web UI
-evals/           cases.jsonl, run_evals.py, results.md
+evals/           cases.jsonl (dev), heldout.jsonl, run_evals.py, results
 tests/           unit tests (schema, guardrails, summary, backtester, alerts, compiler with a fake client)
 data/            committed daily price CSVs (BTC, ETH, SOL)
 ```

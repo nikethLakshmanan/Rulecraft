@@ -72,7 +72,9 @@ def test_huge_base_amount_rejected_even_without_schedule():
 
 def test_amount_just_over_hard_cap_rejected_and_at_cap_confirmed():
     assert evaluate(make_draft(base_amount_usd=D("5000.01"))).outcome == Outcome.reject
-    assert evaluate(make_draft(base_amount_usd=D(5000))).outcome == Outcome.needs_confirmation
+    monthly = Schedule(frequency="monthly", days_of_month=[1])
+    assert evaluate(make_draft(base_amount_usd=D("5000.01"), schedule=monthly)).outcome == Outcome.reject
+    assert evaluate(make_draft(base_amount_usd=D(5000), schedule=monthly)).outcome == Outcome.needs_confirmation
 
 
 def test_multiplier_cap():
@@ -149,3 +151,23 @@ def test_schedule_defaults_are_flagged():
     assert r.rule.schedule.day_of_week == 0 and any("Monday" in n for n in r.notes)
     r = evaluate(make_draft(schedule=Schedule(frequency="monthly")))
     assert r.rule.schedule.days_of_month == [1] and any("1st" in n for n in r.notes)
+
+
+# ---- implied monthly exposure & unsupported schedules -------------------- #
+
+def test_implied_monthly_exposure_over_hard_cap_rejected():
+    # $4,999/day passes the single-buy cap but can spend ~$155k a month
+    r = evaluate(make_draft(schedule=Schedule(frequency="daily"), base_amount_usd=D(4999)))
+    assert r.outcome == Outcome.reject and "in a month" in r.reasons[0]
+
+
+def test_monthly_limit_brings_exposure_under_hard_cap():
+    r = evaluate(make_draft(schedule=Schedule(frequency="daily"), base_amount_usd=D(4999), max_per_month_usd=D(15000)))
+    assert r.outcome == Outcome.needs_confirmation
+
+
+def test_unsupported_schedule_asks_specific_question():
+    r = evaluate(make_draft(schedule=None, issues=[issue(IssueKind.unsupported_schedule, "every weekday")]))
+    assert r.outcome == Outcome.needs_clarification
+    assert any('"every weekday"' in q for q in r.questions)
+    assert not any(q.startswith("How often") for q in r.questions)

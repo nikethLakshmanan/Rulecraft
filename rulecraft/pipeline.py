@@ -29,3 +29,24 @@ def process(text: str, compiler: Compiler, policy: Policy = DEFAULT_POLICY) -> P
         # Invalid after the retry budget: never guess, ask the user instead.
         return PipelineResult(compiled, GuardrailResult(Outcome.needs_clarification, questions=[UNPARSEABLE_QUESTION]))
     return PipelineResult(compiled, evaluate(compiled.draft, policy))
+
+
+@dataclass
+class Turn:
+    questions: list[str]
+    answer: str
+
+
+def with_answers(original: str, turns: list[Turn]) -> str:
+    """Combine the original request and the user's follow-up answers into one strategy text.
+
+    The compiler stays stateless: each round recompiles the whole conversation, so the final rule
+    is always a fresh translation of everything the user said, checked by the same guardrails.
+    """
+    if not turns:
+        return original
+    parts = [original]
+    for t in turns:
+        parts.append("Follow-up questions:\n" + "\n".join(f"- {q}" for q in t.questions))
+        parts.append(f"User's answer: {t.answer}")
+    return "\n\n".join(parts)

@@ -55,9 +55,20 @@ def compile_cmd(
 
     import anthropic
 
+    from .pipeline import Turn, with_answers
+
     try:
         compiler = Compiler(model=model, mode=mode, retry=retry)  # type: ignore[arg-type]
+        turns: list[Turn] = []
         p = process(strategy, compiler)
+        # Interactive clarification: answer the questions instead of retyping the strategy.
+        while p.outcome == Outcome.needs_clarification and not yes and len(turns) < 3 and sys.stdin.isatty():
+            typer.echo("\n" + describe_result(p.result))
+            answer = typer.prompt("\nYour answer (blank to stop)", default="", show_default=False).strip()
+            if not answer:
+                break
+            turns.append(Turn(p.result.questions, answer))
+            p = process(with_answers(strategy, turns), compiler)
     except TypeError as e:
         if "authentication" not in str(e):
             raise

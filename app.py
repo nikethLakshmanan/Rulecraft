@@ -17,7 +17,7 @@ from rulecraft.compiler import Compiler
 from rulecraft.data import load_prices
 from rulecraft.guardrails import Outcome
 from rulecraft.notify import check
-from rulecraft.pipeline import process
+from rulecraft.pipeline import Turn, process, with_answers
 from rulecraft.summary import describe_result
 
 EXAMPLES = {
@@ -83,13 +83,13 @@ cols = st.columns(len(EXAMPLES))
 for col, (label, text) in zip(cols, EXAMPLES.items()):
     if col.button(label, use_container_width=True):
         st.session_state.strategy = text
-        st.session_state.pop("result", None)
-        st.session_state.pop("confirmed", None)
+        for k in ("result", "confirmed", "turns"):
+            st.session_state.pop(k, None)
 
 strategy = st.text_area("Your strategy", key="strategy", height=90,
                         placeholder="e.g. Buy $25 of BTC every Friday, and buy $50 instead if BTC is down 10% over 7 days.")
 
-if st.button("Compile rule", type="primary", disabled=not strategy.strip()):
+def run_pipeline(text: str) -> None:
     if not api_key:
         st.error("Add an Anthropic API key in the sidebar first.")
         st.stop()
@@ -97,7 +97,7 @@ if st.button("Compile rule", type="primary", disabled=not strategy.strip()):
     with st.spinner("Translating..."):
         try:
             compiler = Compiler(model=model, mode=mode, retry=retry, client=anthropic.Anthropic(api_key=api_key))
-            st.session_state.result = process(strategy, compiler)
+            st.session_state.result = process(text, compiler)
             st.session_state.model_used = model
         except anthropic.AuthenticationError:
             st.error("That API key was rejected.")
@@ -105,6 +105,11 @@ if st.button("Compile rule", type="primary", disabled=not strategy.strip()):
         except anthropic.APIError as e:
             st.error(f"Claude API error: {e}")
             st.stop()
+
+
+if st.button("Compile rule", type="primary", disabled=not strategy.strip()):
+    st.session_state.turns = []
+    run_pipeline(strategy)
 
 p = st.session_state.get("result")
 if p is None:
@@ -131,7 +136,21 @@ with right:
             "missing fields and vague triggers. High-impact rules ($1,000+ per buy or $5,000+ per month) need "
             "explicit confirmation.")
 
-if p.outcome in (Outcome.reject, Outcome.needs_clarification):
+turns: list[Turn] = st.session_state.setdefault("turns", [])
+if turns:
+    with st.expander(f"Conversation so far ({len(turns)} follow-up{'s' if len(turns) > 1 else ''})"):
+        for t in turns:
+            st.markdown("\n".join(f"- {q}" for q in t.questions) + f"\n\n**You:** {t.answer}")
+
+if p.outcome == Outcome.needs_clarification:
+    with st.form("followup", clear_on_submit=True):
+        answer = st.text_input("Answer the questions above", placeholder="e.g. $40 every Monday; low means down 10% over 7 days")
+        if st.form_submit_button("Send answer", type="primary") and answer.strip():
+            turns.append(Turn(p.result.questions, answer.strip()))
+            run_pipeline(with_answers(strategy, turns))
+            st.rerun()
+    st.stop()
+if p.outcome == Outcome.reject:
     st.info("Edit your strategy above and compile again.")
     st.stop()
 

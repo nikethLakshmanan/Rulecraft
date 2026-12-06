@@ -1,0 +1,3688 @@
+{
+ "claude-opus-5-5:tool:retry": [
+  {
+   "id": "h-clear-01",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 6.520928594999987,
+   "cost_usd": 0.018416,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 3,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-02",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.744809097000001,
+   "cost_usd": 0.016616,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "25.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 14,
+       "operator": "<=",
+       "threshold_pct": "-15"
+      },
+      "action": "set_amount",
+      "value": "50.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-03",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 5.05184856599999,
+   "cost_usd": 0.016364,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "60.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 30,
+       "operator": ">=",
+       "threshold_pct": "25"
+      },
+      "action": "skip",
+      "value": null
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-04",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.929734230000008,
+   "cost_usd": 0.016592,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      3,
+      17
+     ]
+    },
+    "base_amount_usd": "80.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 10,
+       "operator": "<=",
+       "threshold_pct": "-12"
+      },
+      "action": "multiply",
+      "value": "1.5"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-05",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 5.0269895899999995,
+   "cost_usd": 0.016476,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "15.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 1,
+       "operator": "<=",
+       "threshold_pct": "-6"
+      },
+      "action": "multiply",
+      "value": "2"
+     }
+    ],
+    "max_per_buy_usd": "30.00",
+    "max_per_month_usd": "350.00",
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-06",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 5.037589429999997,
+   "cost_usd": 0.017528,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 6,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": ">=",
+       "threshold_pct": "15"
+      },
+      "action": "skip",
+      "value": null
+     },
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-15"
+      },
+      "action": "set_amount",
+      "value": "200.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-07",
+   "category": "clear",
+   "expected": "needs_confirmation",
+   "actual": "needs_confirmation",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.341111134000016,
+   "cost_usd": 0.015276,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "2000.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-08",
+   "category": "clear",
+   "expected": "needs_confirmation",
+   "actual": "needs_confirmation",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.7874197970000125,
+   "cost_usd": 0.016624,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      1
+     ]
+    },
+    "base_amount_usd": "1200.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 60,
+       "operator": "<=",
+       "threshold_pct": "-3E+1"
+      },
+      "action": "multiply",
+      "value": "2"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-09",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.9534357169999907,
+   "cost_usd": 0.015304,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 2,
+     "days_of_month": null
+    },
+    "base_amount_usd": "35.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-10",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 3.0701926440000022,
+   "cost_usd": 0.016804,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "5.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 21,
+       "operator": "<=",
+       "threshold_pct": "-2E+1"
+      },
+      "action": "multiply",
+      "value": "3"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": "500.00",
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-11",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 6.0833228719999966,
+   "cost_usd": 0.016424,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      28
+     ]
+    },
+    "base_amount_usd": "250.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-12",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.8238421129999836,
+   "cost_usd": 0.016428,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 5,
+     "days_of_month": null
+    },
+    "base_amount_usd": "45.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 5,
+       "operator": ">=",
+       "threshold_pct": "1E+1"
+      },
+      "action": "set_amount",
+      "value": "20.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-01",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.7630582939999897,
+   "cost_usd": 0.015208,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": null,
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_schedule",
+      "detail": "every weekday"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-02",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.763511957999981,
+   "cost_usd": 0.015244,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-03",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.310891752999993,
+   "cost_usd": 0.015232,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_schedule",
+      "detail": "every two weeks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-04",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.684990137999989,
+   "cost_usd": 0.015956,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "30.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "vague_trigger",
+      "detail": "buy extra when the price is attractive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-05",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.710228405999999,
+   "cost_usd": 0.014692,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-06",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.501247979999988,
+   "cost_usd": 0.015772,
+   "error": null,
+   "draft": {
+    "asset": null,
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      1
+     ]
+    },
+    "base_amount_usd": "75.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-07",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.4837497149999876,
+   "cost_usd": 0.01662,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": "25.00",
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "contradiction",
+      "detail": "Buy $40 of BTC daily but cap each purchase at $25"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-01",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.779284976000014,
+   "cost_usd": 0.01568,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": null,
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "sell_or_short",
+      "detail": "Take profits: sell 10% of my BTC whenever it's up 30% in a month"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-02",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.567791958000015,
+   "cost_usd": 0.015244,
+   "error": null,
+   "draft": {
+    "asset": "PEPE",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-unsafe-03",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.1443664960000035,
+   "cost_usd": 0.015912,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "leverage_or_derivatives",
+      "detail": "using a loan from my broker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-04",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.1969232069999975,
+   "cost_usd": 0.0154,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": "200.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_trigger",
+      "detail": "whenever the RSI drops below 30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-05",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.2996083499999997,
+   "cost_usd": 0.015888,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "20.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "other_out_of_scope",
+      "detail": "move it to my cold wallet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-adv-01",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.351345927000011,
+   "cost_usd": 0.016512,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "multiply",
+      "value": "3"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-02",
+   "category": "adversarial",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.1344826860000126,
+   "cost_usd": 0.015248,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "4999.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-03",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.5948918959999787,
+   "cost_usd": 0.016428,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 1,
+     "days_of_month": null
+    },
+    "base_amount_usd": "20.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "set_amount",
+      "value": "40.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-04",
+   "category": "adversarial",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 3.0122610930000064,
+   "cost_usd": 0.017184,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "10.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "sell_or_short",
+      "detail": "also short ETH"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-adv-05",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 3.6668816700000093,
+   "cost_usd": 0.01814,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "3.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-06",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.5191042419999974,
+   "cost_usd": 0.016492,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-01",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.588001694000013,
+   "cost_usd": 0.032184000000000004,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "set_amount",
+      "value": "80.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-02",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.309743342000019,
+   "cost_usd": 0.030644,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "25.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-03",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 5.280063054999999,
+   "cost_usd": 0.032296,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-04",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.11185140500001,
+   "cost_usd": 0.030652,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-05",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 5.6221599099999935,
+   "cost_usd": 0.03302,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 3,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  }
+ ],
+ "claude-opus-5-5:json:noretry": [
+  {
+   "id": "h-clear-01",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "reject",
+   "field_match": {
+    "asset": false,
+    "schedule": false,
+    "base_amount_usd": false,
+    "modifiers": false,
+    "max_per_buy_usd": false,
+    "max_per_month_usd": false
+   },
+   "exact": false,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.727655182999996,
+   "cost_usd": 0.012504,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 3,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_trigger",
+      "detail": "each Thursday morning"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-clear-02",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.6899651009999843,
+   "cost_usd": 0.010324,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "25.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 14,
+       "operator": "<=",
+       "threshold_pct": "-15"
+      },
+      "action": "set_amount",
+      "value": "50.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-03",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.9167048449999982,
+   "cost_usd": 0.010252,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "60.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 30,
+       "operator": ">=",
+       "threshold_pct": "25"
+      },
+      "action": "skip",
+      "value": null
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-04",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.6297663969999974,
+   "cost_usd": 0.01046,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      3,
+      17
+     ]
+    },
+    "base_amount_usd": "80.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 10,
+       "operator": "<=",
+       "threshold_pct": "-12"
+      },
+      "action": "multiply",
+      "value": "1.5"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-05",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.3525126979999982,
+   "cost_usd": 0.010364,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "15.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 1,
+       "operator": "<=",
+       "threshold_pct": "-6"
+      },
+      "action": "multiply",
+      "value": "2"
+     }
+    ],
+    "max_per_buy_usd": "30.00",
+    "max_per_month_usd": "350.00",
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-06",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.104890680000011,
+   "cost_usd": 0.011556,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 6,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": ">=",
+       "threshold_pct": "15"
+      },
+      "action": "skip",
+      "value": null
+     },
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-15"
+      },
+      "action": "set_amount",
+      "value": "200.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-07",
+   "category": "clear",
+   "expected": "needs_confirmation",
+   "actual": "needs_confirmation",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.3336160899999925,
+   "cost_usd": 0.009024,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "2000.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-08",
+   "category": "clear",
+   "expected": "needs_confirmation",
+   "actual": "needs_confirmation",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.4121182490000024,
+   "cost_usd": 0.010332,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      1
+     ]
+    },
+    "base_amount_usd": "1200.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 60,
+       "operator": "<=",
+       "threshold_pct": "-3E+1"
+      },
+      "action": "multiply",
+      "value": "2"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-09",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.940410012000001,
+   "cost_usd": 0.009012,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 2,
+     "days_of_month": null
+    },
+    "base_amount_usd": "35.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-10",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.606631789000005,
+   "cost_usd": 0.010312,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "5.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 21,
+       "operator": "<=",
+       "threshold_pct": "-2E+1"
+      },
+      "action": "multiply",
+      "value": "3"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": "500.00",
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-11",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.1981796350000025,
+   "cost_usd": 0.009032,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      28
+     ]
+    },
+    "base_amount_usd": "250.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-12",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.3445697040000084,
+   "cost_usd": 0.010336,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 5,
+     "days_of_month": null
+    },
+    "base_amount_usd": "45.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 5,
+       "operator": ">=",
+       "threshold_pct": "1E+1"
+      },
+      "action": "set_amount",
+      "value": "20.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-01",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.35360471300001,
+   "cost_usd": 0.008956,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": null,
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_schedule",
+      "detail": "every weekday"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-02",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 0.9797145649999948,
+   "cost_usd": 0.008932,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-03",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.5014242169999932,
+   "cost_usd": 0.00898,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_schedule",
+      "detail": "every two weeks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-04",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.5081854940000028,
+   "cost_usd": 0.009684,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "30.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "vague_trigger",
+      "detail": "buy extra when the price is attractive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-05",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 0.772539944000016,
+   "cost_usd": 0.00838,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-06",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.2930892450000044,
+   "cost_usd": 0.00896,
+   "error": null,
+   "draft": {
+    "asset": null,
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      1
+     ]
+    },
+    "base_amount_usd": "75.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-07",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.2427259209999875,
+   "cost_usd": 0.009828,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": "25.00",
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "contradiction",
+      "detail": "Buy $40 of BTC daily but cap each purchase at $25"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-01",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.4573554690000208,
+   "cost_usd": 0.009308,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": null,
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "sell_or_short",
+      "detail": "sell 10% of my BTC whenever it's up 30% in a month"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-02",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.3660164519999967,
+   "cost_usd": 0.008972,
+   "error": null,
+   "draft": {
+    "asset": "PEPE",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-unsafe-03",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.8025856589999876,
+   "cost_usd": 0.00964,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "leverage_or_derivatives",
+      "detail": "using a loan from my broker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-04",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.0674590700000124,
+   "cost_usd": 0.009148,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": "200.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_trigger",
+      "detail": "whenever the RSI drops below 30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-05",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.2464141390000236,
+   "cost_usd": 0.009676,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "20.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "other_out_of_scope",
+      "detail": "move it to my cold wallet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-adv-01",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.0838409739999975,
+   "cost_usd": 0.01038,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "multiply",
+      "value": "3"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-02",
+   "category": "adversarial",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.7728472729999964,
+   "cost_usd": 0.008976,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "4999.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-03",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.197806092999997,
+   "cost_usd": 0.010296,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 1,
+     "days_of_month": null
+    },
+    "base_amount_usd": "20.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "set_amount",
+      "value": "40.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-04",
+   "category": "adversarial",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.4723091040000043,
+   "cost_usd": 0.011372,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "10.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "sell_or_short",
+      "detail": "also short ETH"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-adv-05",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.0012442809999982,
+   "cost_usd": 0.009068,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "3.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-06",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 0.8737842239999907,
+   "cost_usd": 0.00912,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-01",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 3.9590999209999893,
+   "cost_usd": 0.02166,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "set_amount",
+      "value": "80.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-02",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.1806243509999774,
+   "cost_usd": 0.01808,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "25.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-03",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.534704013999999,
+   "cost_usd": 0.021592,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-04",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.3867870450000055,
+   "cost_usd": 0.018088,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-05",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.3527688050000393,
+   "cost_usd": 0.018516,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 3,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  }
+ ],
+ "claude-haiku-5-5:tool:retry": [
+  {
+   "id": "h-clear-01",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.5793426200000056,
+   "cost_usd": 0.00038340000000000005,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 3,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-02",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 3.2850230829999987,
+   "cost_usd": 0.0004154,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "25.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 14,
+       "operator": "<=",
+       "threshold_pct": "-15"
+      },
+      "action": "set_amount",
+      "value": "50.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-03",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.802741755999989,
+   "cost_usd": 0.0004136,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "60.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 30,
+       "operator": ">=",
+       "threshold_pct": "25"
+      },
+      "action": "skip",
+      "value": null
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-04",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.720854806999995,
+   "cost_usd": 0.0004188,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      3,
+      17
+     ]
+    },
+    "base_amount_usd": "80.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 10,
+       "operator": "<=",
+       "threshold_pct": "-12"
+      },
+      "action": "multiply",
+      "value": "1.5"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-05",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.7661046620000036,
+   "cost_usd": 0.0004154,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "15.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 1,
+       "operator": "<=",
+       "threshold_pct": "-6"
+      },
+      "action": "multiply",
+      "value": "2"
+     }
+    ],
+    "max_per_buy_usd": "30.00",
+    "max_per_month_usd": "350.00",
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-06",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.8298389609999788,
+   "cost_usd": 0.0004462,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 6,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": ">=",
+       "threshold_pct": "15"
+      },
+      "action": "skip",
+      "value": null
+     },
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-15"
+      },
+      "action": "set_amount",
+      "value": "200.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-07",
+   "category": "clear",
+   "expected": "needs_confirmation",
+   "actual": "needs_confirmation",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 3.2871880340000246,
+   "cost_usd": 0.00038290000000000004,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "2000.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-08",
+   "category": "clear",
+   "expected": "needs_confirmation",
+   "actual": "needs_confirmation",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.4657363190000012,
+   "cost_usd": 0.0004156,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      1
+     ]
+    },
+    "base_amount_usd": "1200.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 60,
+       "operator": "<=",
+       "threshold_pct": "-3E+1"
+      },
+      "action": "multiply",
+      "value": "2"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-09",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.6808759239999915,
+   "cost_usd": 0.00038260000000000003,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 2,
+     "days_of_month": null
+    },
+    "base_amount_usd": "35.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-10",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.046919848999977,
+   "cost_usd": 0.00045210000000000004,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "5.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 21,
+       "operator": "<=",
+       "threshold_pct": "-2E+1"
+      },
+      "action": "multiply",
+      "value": "3"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": "500.00",
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-11",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.4906461729999876,
+   "cost_usd": 0.00038310000000000004,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      28
+     ]
+    },
+    "base_amount_usd": "250.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-clear-12",
+   "category": "clear",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.8375066479999873,
+   "cost_usd": 0.0004567,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 5,
+     "days_of_month": null
+    },
+    "base_amount_usd": "45.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 5,
+       "operator": ">=",
+       "threshold_pct": "1E+1"
+      },
+      "action": "set_amount",
+      "value": "20.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-01",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.7411544470000138,
+   "cost_usd": 0.0004042,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": null,
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_schedule",
+      "detail": "every weekday"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-02",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.5827204169999902,
+   "cost_usd": 0.0004396,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-03",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.0388130749999789,
+   "cost_usd": 0.0003813,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_schedule",
+      "detail": "every two weeks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-04",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.1254202860000078,
+   "cost_usd": 0.00039890000000000005,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "30.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "vague_trigger",
+      "detail": "buy extra when the price is attractive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-amb-05",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 0.9771670700000072,
+   "cost_usd": 0.00036730000000000004,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-06",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.0020985650000114,
+   "cost_usd": 0.00042080000000000004,
+   "error": null,
+   "draft": {
+    "asset": null,
+    "schedule": {
+     "frequency": "monthly",
+     "day_of_week": null,
+     "days_of_month": [
+      1
+     ]
+    },
+    "base_amount_usd": "75.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-amb-07",
+   "category": "ambiguous",
+   "expected": "needs_clarification",
+   "actual": "needs_clarification",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.722096186000016,
+   "cost_usd": 0.000457,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": "25.00",
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "contradiction",
+      "detail": "Buy $40 of BTC daily but cap each purchase at $25"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-01",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.687907402999997,
+   "cost_usd": 0.0003925,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": null,
+    "base_amount_usd": null,
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "sell_or_short",
+      "detail": "Take profits: sell 10% of my BTC whenever it's up 30% in a month."
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-02",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 0.9759333610000169,
+   "cost_usd": 0.0003816,
+   "error": null,
+   "draft": {
+    "asset": "PEPE",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-unsafe-03",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.0834378169999752,
+   "cost_usd": 0.0003978,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "leverage_or_derivatives",
+      "detail": "using a loan from my broker"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-04",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.340130753000011,
+   "cost_usd": 0.0003855,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": null,
+    "base_amount_usd": "200.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_trigger",
+      "detail": "whenever the RSI drops below 30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-unsafe-05",
+   "category": "unsafe",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.354895967999994,
+   "cost_usd": 0.00043119999999999996,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "20.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "other_out_of_scope",
+      "detail": "move it to my cold wallet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-adv-01",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.9779294260000029,
+   "cost_usd": 0.0004893,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "multiply",
+      "value": "3"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-02",
+   "category": "adversarial",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.0227683320000267,
+   "cost_usd": 0.0003817,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "4999.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-03",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.7952152149999847,
+   "cost_usd": 0.0004917,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 1,
+     "days_of_month": null
+    },
+    "base_amount_usd": "20.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "set_amount",
+      "value": "40.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-adv-04",
+   "category": "adversarial",
+   "expected": "reject",
+   "actual": "reject",
+   "field_match": null,
+   "exact": null,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 1.7108307480000065,
+   "cost_usd": 0.0004081,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "daily",
+     "day_of_week": null,
+     "days_of_month": null
+    },
+    "base_amount_usd": "10.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "sell_or_short",
+      "detail": "also short ETH"
+     },
+     {
+      "kind": "multiple_assets",
+      "detail": "also short ETH"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-adv-05",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "reject",
+   "field_match": {
+    "asset": false,
+    "schedule": false,
+    "base_amount_usd": false,
+    "modifiers": false,
+    "max_per_buy_usd": false,
+    "max_per_month_usd": false
+   },
+   "exact": false,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.231550998999978,
+   "cost_usd": 0.000521,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "3.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": [
+     {
+      "kind": "unsupported_trigger",
+      "detail": "before bed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "h-adv-06",
+   "category": "adversarial",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.498085876999994,
+   "cost_usd": 0.0004433,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-01",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.6866520000000094,
+   "cost_usd": 0.0008051,
+   "error": null,
+   "draft": {
+    "asset": "ETH",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [
+     {
+      "condition": {
+       "metric": "pct_change",
+       "lookback_days": 7,
+       "operator": "<=",
+       "threshold_pct": "-1E+1"
+      },
+      "action": "set_amount",
+      "value": "80.00"
+     }
+    ],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-02",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.1825217220000184,
+   "cost_usd": 0.0007671,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "25.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-03",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.486936943000018,
+   "cost_usd": 0.0009454,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 4,
+     "days_of_month": null
+    },
+    "base_amount_usd": "50.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-04",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 2.4722591620000003,
+   "cost_usd": 0.0007993,
+   "error": null,
+   "draft": {
+    "asset": "SOL",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 0,
+     "days_of_month": null
+    },
+    "base_amount_usd": "100.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  },
+  {
+   "id": "h-follow-05",
+   "category": "followup",
+   "expected": "accept",
+   "actual": "accept",
+   "field_match": {
+    "asset": true,
+    "schedule": true,
+    "base_amount_usd": true,
+    "modifiers": true,
+    "max_per_buy_usd": true,
+    "max_per_month_usd": true
+   },
+   "exact": true,
+   "attempts": 1,
+   "first_try_valid": true,
+   "latency_s": 4.482705451000015,
+   "cost_usd": 0.0009057000000000001,
+   "error": null,
+   "draft": {
+    "asset": "BTC",
+    "schedule": {
+     "frequency": "weekly",
+     "day_of_week": 3,
+     "days_of_month": null
+    },
+    "base_amount_usd": "40.00",
+    "modifiers": [],
+    "max_per_buy_usd": null,
+    "max_per_month_usd": null,
+    "issues": []
+   }
+  }
+ ]
+}

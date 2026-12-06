@@ -98,13 +98,18 @@ def evaluate(draft: DraftRule, policy: Policy = DEFAULT_POLICY) -> GuardrailResu
         questions.append(f"Which asset should this buy: {', '.join(ALLOWED_ASSETS)}?")
     if draft.base_amount_usd is None:
         questions.append("How much (in USD) should each buy be?")
-    if draft.schedule is None:
+    if draft.schedule is None and not any(i.kind == IssueKind.unsupported_schedule for i in draft.issues):
         questions.append("How often should it buy: daily, weekly (which day?) or monthly (which dates)?")
     for issue in draft.issues:
         if issue.kind == IssueKind.vague_trigger:
             questions.append(
                 f'What exactly counts as "{issue.detail}"? Give a price move and a period, '
                 "e.g. 'down 10% or more over 7 days'."
+            )
+        elif issue.kind == IssueKind.unsupported_schedule:
+            questions.append(
+                f'Rulecraft can\'t schedule "{issue.detail}". It supports every day, one weekday each week, '
+                "or fixed dates (1-28) each month. Which of those should it use?"
             )
         elif issue.kind == IssueKind.multiple_assets:
             questions.append("Each rule covers one asset. Which one should this rule use? (You can create one rule per asset.)")
@@ -157,6 +162,10 @@ def evaluate(draft: DraftRule, policy: Policy = DEFAULT_POLICY) -> GuardrailResu
     monthly = max_buy * scheduled_buys_per_month(schedule)
     if rule.limits.max_per_month_usd is not None:
         monthly = min(monthly, rule.limits.max_per_month_usd)
+    if monthly > policy.hard_max_per_month:
+        return GuardrailResult(Outcome.reject, reasons=[
+            f"This rule could spend {_usd(monthly)} in a month, above the {_usd(policy.hard_max_per_month)} maximum. "
+            "Lower the amount or add a monthly limit."])
     if max_buy >= policy.confirm_per_buy:
         confirm.append(f"A single buy can reach {_usd(max_buy)}.")
     if monthly >= policy.confirm_per_month:

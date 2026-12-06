@@ -123,6 +123,7 @@ class IssueKind(str, Enum):
     sell_or_short = "sell_or_short"
     leverage_or_derivatives = "leverage_or_derivatives"  # margin, futures, options
     unsupported_trigger = "unsupported_trigger"  # non-price triggers: news, tweets, RSI...
+    unsupported_schedule = "unsupported_schedule"  # every weekday, every two weeks, last Friday...
     multiple_assets = "multiple_assets"
     contradiction = "contradiction"
     other_out_of_scope = "other_out_of_scope"
