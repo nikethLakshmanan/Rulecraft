@@ -1,6 +1,6 @@
 # Rulecraft
 
-[![tests](https://github.com/nikethLakshmanan/CryptoBot/actions/workflows/tests.yml/badge.svg)](https://github.com/nikethLakshmanan/CryptoBot/actions/workflows/tests.yml)
+[![tests](https://github.com/nikethLakshmanan/Rulecraft/actions/workflows/tests.yml/badge.svg)](https://github.com/nikethLakshmanan/Rulecraft/actions/workflows/tests.yml)
 
 **Describe a crypto buying strategy in plain English; get a typed, guard-railed, backtested rule that sends you buy alerts. The LLM translates, code decides.**
 
